@@ -4,13 +4,22 @@
 ====================================================== */
 
 const GK = (() => {
-  // Automatically works whether opened from Express (localhost:5000) or file/Live Server
+  // Set PROD_API_BASE to your deployed Render/Railway backend URL (no trailing slash)
+  // e.g. "https://gharkhoji-backend.onrender.com"
+  const PROD_API_BASE = "";
+
+  const isLocal =
+    window.location.protocol === "file:" ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
   const API_BASE =
-    window.location.protocol === "http:" || window.location.protocol === "https:"
+    window.GK_API_BASE ||
+    (isLocal
       ? window.location.port === "5000"
         ? ""
-        : `${window.location.protocol}//${window.location.hostname}:5000`
-      : "http://localhost:5000";
+        : "http://localhost:5000"
+      : PROD_API_BASE || window.location.origin);
 
   const TOKEN_KEY = "gk_token";
   const USER_KEY = "gk_user";
@@ -101,10 +110,18 @@ const GK = (() => {
     }
 
     let data = {};
+    const contentType = res.headers.get("content-type") || "";
     try {
-      data = await res.json();
+      if (contentType.includes("application/json")) {
+        data = await res.json();
+      } else {
+        throw new Error("Non-JSON response");
+      }
     } catch {
-      data = { success: false, message: "Unexpected server response." };
+      const hint = !isLocal && !PROD_API_BASE
+        ? "Backend server is not connected yet. Deploy Backend/ to Render/Railway and set PROD_API_BASE in Frontend/js/api.js."
+        : "Unexpected server response.";
+      data = { success: false, message: hint };
     }
 
     if (!res.ok) {
