@@ -1,0 +1,626 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  :root{
+    --teal:#0F7A6E;--teal-mid:#1D9E75;--teal-light:#E1F5EE;--teal-pale:#f0fdf8;
+    --amber:#BA7517;--amber-light:#FAEEDA;
+    --coral:#D85A30;--coral-light:#FAECE7;
+    --text:#1a1a2e;--text2:#4a5568;--text3:#718096;
+    --bg:#f7fafc;--card:#fff;--border:#e2e8f0;
+    --radius:12px;
+  }
+
+  /* NAV + HERO */
+  .hero{background:linear-gradient(135deg,#0c6b60 0%,#1d9e75 30%,#2ec4b6 65%,#b0622e 100%);padding:0;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpolygon points='40 0 80 40 40 80 0 40'/%3E%3C/g%3E%3C/svg%3E")}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;position:relative;z-index:2}
+  .logo{color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+  .nav-right{display:flex;gap:8px;align-items:center}
+  .user-chip{background:rgba(255,255,255,0.22);color:#fff;border:1.5px solid rgba(255,255,255,0.5);padding:6px 14px;border-radius:50px;font-size:0.82rem;font-weight:600}
+  .btn-outline{background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.6);color:#fff;padding:7px 16px;border-radius:50px;cursor:pointer;font-size:0.82rem;font-weight:500;transition:all .2s}
+  .btn-outline:hover{background:rgba(255,255,255,0.3)}
+  .btn-white{background:#fff;border:none;color:var(--teal);padding:7px 16px;border-radius:50px;cursor:pointer;font-size:0.82rem;font-weight:700;transition:all .2s}
+  .btn-white:hover{background:#f0fdf4}
+  .btn-logout{background:rgba(255,80,80,0.2);border:1.5px solid rgba(255,150,150,0.5);color:#fff;padding:6px 12px;border-radius:50px;cursor:pointer;font-size:0.78rem}
+  .hero-body{text-align:center;padding:1.75rem 1.5rem 2.25rem;position:relative;z-index:2}
+  .hero-body h1{color:#fff;font-size:2rem;font-weight:800;line-height:1.2;margin-bottom:.4rem;text-shadow:0 2px 8px rgba(0,0,0,0.15)}
+  .hero-body p{color:rgba(255,255,255,0.88);font-size:.9rem;margin-bottom:1.5rem}
+  .search-bar{background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 32px rgba(0,0,0,0.18);max-width:560px;margin:0 auto}
+  .search-bar input{border:none;outline:none;flex:1;font-size:.88rem;color:var(--text);background:transparent}
+  .search-bar input::placeholder{color:var(--text3)}
+  .search-btn{background:linear-gradient(135deg,#0f7a6e,#2ec4b6);border:none;color:#fff;padding:8px 18px;border-radius:9px;cursor:pointer;font-weight:700;font-size:.82rem;white-space:nowrap}
+
+  /* STATS */
+  .stats-bar{display:flex;gap:1.5rem;padding:.75rem 1.5rem;background:linear-gradient(90deg,rgba(225,245,238,.8),rgba(250,238,218,.6));border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-n{font-size:1.15rem;font-weight:800;color:var(--teal)}
+  .stat-l{font-size:.7rem;color:var(--text3);font-weight:500}
+
+  /* FILTERS */
+  .filters-wrap{background:#fff;border-bottom:1px solid var(--border);padding:.75rem 1.5rem;position:sticky;top:0;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+  .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .filter-label{font-size:.72rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .filter-select{border:1.5px solid var(--border);border-radius:8px;padding:6px 26px 6px 9px;font-size:.8rem;color:var(--text);background:#fff;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23718096' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;outline:none;transition:border-color .2s}
+  .filter-select:focus{border-color:var(--teal-mid)}
+  .tag{background:var(--teal-light);color:var(--teal);border:none;border-radius:50px;padding:5px 11px;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .2s}
+  .tag:hover,.tag.active{background:var(--teal);color:#fff}
+  .btn-post{margin-left:auto;background:linear-gradient(135deg,#0f7a6e,#1d9e75);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
+  .results-info{font-size:.78rem;color:var(--text3)}
+
+  /* GRID */
+  .main{padding:1.1rem 1.5rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1rem}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:transform .2s,box-shadow .2s;cursor:pointer}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,0.11)}
+  .card-img{height:155px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .badge{position:absolute;top:9px;left:9px;color:#fff;padding:3px 9px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.3px}
+  .badge-popular{background:rgba(15,122,110,.9)}
+  .badge-furnished{background:rgba(186,117,23,.9)}
+  .badge-hot{background:rgba(216,90,48,.9)}
+  .badge-budget{background:rgba(99,99,120,.9)}
+  .card-body{padding:.9rem}
+  .card-title{font-weight:700;color:var(--text);font-size:.93rem;margin-bottom:3px;line-height:1.3}
+  .card-loc{font-size:.77rem;color:var(--text3);display:flex;align-items:center;gap:3px;margin-bottom:7px}
+  .card-price{font-size:1.05rem;font-weight:800;color:var(--teal);margin-bottom:7px}
+  .card-price span{font-size:.75rem;color:var(--text3);font-weight:400}
+  .card-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+  .chip{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:.7rem;color:var(--text2)}
+  .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid var(--border)}
+  .posted{font-size:.7rem;color:var(--text3)}
+  .fav-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:2px;line-height:1;transition:transform .15s}
+  .fav-btn:hover{transform:scale(1.2)}
+  .fav-btn.active{filter:none}
+  .contact-btn{background:linear-gradient(135deg,#0f7a6e,#1d9e75);color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:.75rem;font-weight:600;cursor:pointer}
+
+  /* OVERLAY / MODAL */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(10,10,20,.55);z-index:100;align-items:center;justify-content:center;padding:1rem}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:18px;width:100%;max-width:480px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.22);animation:slideUp .25s ease}
+  @keyframes slideUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal-hdr{background:linear-gradient(135deg,#0f7a6e,#2ec4b6);padding:1.4rem 1.5rem;color:#fff;position:relative}
+  .modal-hdr h2{font-size:1.25rem;font-weight:800;margin-bottom:3px}
+  .modal-hdr p{font-size:.84rem;opacity:.9}
+  .modal-close{position:absolute;top:11px;right:13px;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;line-height:1}
+  .modal-body{padding:1.3rem 1.5rem}
+  .form-group{margin-bottom:.9rem}
+  .form-group label{display:block;font-size:.79rem;font-weight:600;color:var(--text2);margin-bottom:5px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:9px 12px;font-size:.87rem;color:var(--text);outline:none;transition:border-color .2s;font-family:inherit}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal-mid)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .btn-primary{width:100%;background:linear-gradient(135deg,#0f7a6e,#2ec4b6);border:none;color:#fff;padding:11px;border-radius:9px;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:3px}
+  .modal-switch{text-align:center;margin-top:.9rem;font-size:.79rem;color:var(--text3)}
+  .modal-switch a{color:var(--teal);font-weight:600;cursor:pointer}
+  .divider{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--text3);font-size:.75rem}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+  .err-msg{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;font-size:.8rem;color:#dc2626;margin-bottom:.75rem;display:none}
+
+  /* DETAIL MODAL */
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.75rem 0}
+  .detail-item label{font-size:.72rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:block}
+  .detail-item span{font-size:.9rem;color:var(--text);font-weight:500}
+  .detail-desc{font-size:.84rem;color:var(--text2);line-height:1.6;margin:.5rem 0 .75rem}
+  .amenity-list{display:flex;gap:6px;flex-wrap:wrap;margin:.5rem 0}
+  .amenity-pill{background:var(--teal-light);color:var(--teal);border-radius:50px;padding:4px 11px;font-size:.75rem;font-weight:600}
+  .phone-bar{background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin:.75rem 0}
+  .phone-num{font-size:1.1rem;font-weight:700;color:var(--teal);letter-spacing:.5px}
+  .copy-btn{background:var(--teal);color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:.75rem;cursor:pointer;font-weight:600}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:1.25rem;right:1.25rem;background:#1a1a2e;color:#fff;padding:11px 18px;border-radius:10px;font-size:.84rem;font-weight:600;z-index:300;animation:fadeIn .3s ease;display:none;max-width:320px;line-height:1.4}
+  .toast.show{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* SPINNER */
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .empty{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+  .empty .ico{font-size:2.5rem;margin-bottom:.75rem}
+  .empty h3{color:var(--text2);font-size:1rem;margin-bottom:.4rem}
+
+  /* ADMIN panel */
+  .admin-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.75rem}
+  .admin-table th{background:var(--teal-light);color:var(--teal);padding:8px 10px;text-align:left;font-weight:700}
+  .admin-table td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text2)}
+  .admin-table tr:last-child td{border-bottom:none}
+</style>
+
+<h2 class="sr-only">GharKhoji — Nepal room finder with real SQLite database backend, JWT auth, and live filters</h2>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="nav">
+    <div class="logo">🏔 GharKhoji</div>
+    <div class="nav-right" id="navRight">
+      <button class="btn-outline" onclick="openModal('login')">Log in</button>
+      <button class="btn-white" onclick="openModal('signup')">Sign up</button>
+    </div>
+  </div>
+  <div class="hero-body">
+    <h1>Find your perfect room<br>across Nepal 🇳🇵</h1>
+    <p>Verified listings in Kathmandu, Pokhara, Lalitpur, Chitwan & beyond</p>
+    <div class="search-bar">
+      <i class="ti ti-search" style="color:#718096;font-size:17px" aria-hidden="true"></i>
+      <input type="text" id="searchInput" placeholder="Search by area, city, or landmark…" oninput="filterRooms()">
+      <button class="search-btn" onclick="filterRooms()">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n" id="statRooms">…</div><div class="stat-l">Active rooms</div></div>
+  <div class="stat"><div class="stat-n" id="statCities">…</div><div class="stat-l">Cities</div></div>
+  <div class="stat"><div class="stat-n" id="statUsers">…</div><div class="stat-l">Members</div></div>
+  <div class="stat"><div class="stat-n">4.8 ⭐</div><div class="stat-l">Avg rating</div></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <div class="filters">
+    <span class="filter-label">Filter:</span>
+    <select class="filter-select" id="cityFilter" onchange="filterRooms()">
+      <option value="">All cities</option>
+      <option value="Kathmandu">Kathmandu</option>
+      <option value="Pokhara">Pokhara</option>
+      <option value="Lalitpur">Lalitpur</option>
+      <option value="Bhaktapur">Bhaktapur</option>
+      <option value="Chitwan">Chitwan</option>
+    </select>
+    <select class="filter-select" id="priceFilter" onchange="filterRooms()">
+      <option value="">Any price</option>
+      <option value="5000">Under Rs 5,000</option>
+      <option value="10000">Under Rs 10,000</option>
+      <option value="15000">Under Rs 15,000</option>
+      <option value="20000">Under Rs 20,000</option>
+    </select>
+    <select class="filter-select" id="typeFilter" onchange="filterRooms()">
+      <option value="">All types</option>
+      <option value="Single">Single room</option>
+      <option value="Double">Double room</option>
+      <option value="Flat">Full flat</option>
+    </select>
+    <button class="tag" onclick="toggleTag(this,'Furnished')">Furnished</button>
+    <button class="tag" onclick="toggleTag(this,'WiFi')">WiFi</button>
+    <button class="tag" onclick="toggleTag(this,'Parking')">Parking</button>
+    <button class="tag" onclick="toggleTag(this,'Water 24/7')">Water 24/7</button>
+    <span class="results-info" id="resultsInfo"></span>
+    <button class="btn-post" onclick="openPostRoom()">+ Post a room</button>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<div class="main">
+  <div class="grid" id="listings"><div class="empty"><div class="ico">⏳</div><p>Loading rooms from database…</p></div></div>
+  <div class="empty" id="emptyState" style="display:none"><div class="ico">🏠</div><h3>No rooms found</h3><p>Try adjusting your filters</p></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" onclick="bgClose(event,'authOverlay')">
+  <div class="modal">
+    <div id="loginView">
+      <div class="modal-hdr">
+        <button class="modal-close" onclick="closeModal('authOverlay')">✕</button>
+        <h2>Welcome back</h2>
+        <p>Log in to save favourites & contact landlords</p>
+      </div>
+      <div class="modal-body">
+        <div class="err-msg" id="loginErr"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="btn-primary" id="loginBtn" onclick="doLogin()">Log in to GharKhoji</button>
+        <div class="divider">or</div>
+        <div class="modal-switch">No account? <a onclick="switchAuth('signup')">Sign up free →</a></div>
+      </div>
+    </div>
+    <div id="signupView" style="display:none">
+      <div class="modal-hdr">
+        <button class="modal-close" onclick="closeModal('authOverlay')">✕</button>
+        <h2>Create account</h2>
+        <p>Join thousands finding rooms across Nepal</p>
+      </div>
+      <div class="modal-body">
+        <div class="err-msg" id="signupErr"></div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" id="sfirst" placeholder="Hari"></div>
+          <div class="form-group"><label>Last name</label><input type="text" id="slast" placeholder="Thapa"></div>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="sphone" placeholder="98XXXXXXXX"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="semail" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="spass" placeholder="Create a strong password" onkeydown="if(event.key==='Enter')doSignup()"></div>
+        <button class="btn-primary" id="signupBtn" onclick="doSignup()">Create my account</button>
+        <div class="divider">or</div>
+        <div class="modal-switch">Have an account? <a onclick="switchAuth('login')">Log in →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOM DETAIL MODAL -->
+<div class="overlay" id="detailOverlay" onclick="bgClose(event,'detailOverlay')">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-hdr" id="detailHdr">
+      <button class="modal-close" onclick="closeModal('detailOverlay')">✕</button>
+      <h2 id="detailTitle">Room details</h2>
+      <p id="detailSub"></p>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- POST ROOM MODAL -->
+<div class="overlay" id="postOverlay" onclick="bgClose(event,'postOverlay')">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-hdr">
+      <button class="modal-close" onclick="closeModal('postOverlay')">✕</button>
+      <h2>List your room</h2>
+      <p>Reach thousands of renters across Nepal</p>
+    </div>
+    <div class="modal-body">
+      <div class="err-msg" id="postErr"></div>
+      <div class="form-row">
+        <div class="form-group"><label>City</label>
+          <select id="pCity">
+            <option value="Kathmandu">Kathmandu</option>
+            <option value="Pokhara">Pokhara</option>
+            <option value="Lalitpur">Lalitpur</option>
+            <option value="Bhaktapur">Bhaktapur</option>
+            <option value="Chitwan">Chitwan</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Area / Tole</label><input type="text" id="pArea" placeholder="Thamel"></div>
+      </div>
+      <div class="form-group"><label>Listing title</label><input type="text" id="pTitle" placeholder="Spacious double room near Pashupatinath"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Monthly rent (Rs)</label><input type="number" id="pPrice" placeholder="8000"></div>
+        <div class="form-group"><label>Room type</label>
+          <select id="pType"><option value="Single">Single room</option><option value="Double">Double room</option><option value="Flat">Full flat</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Contact phone</label><input type="tel" id="pPhone" placeholder="98XXXXXXXX"></div>
+      <div class="form-group"><label>Amenities</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px" id="amenityPickers">
+          <button class="tag" onclick="toggleAmenity(this,'WiFi')">WiFi</button>
+          <button class="tag" onclick="toggleAmenity(this,'Furnished')">Furnished</button>
+          <button class="tag" onclick="toggleAmenity(this,'Parking')">Parking</button>
+          <button class="tag" onclick="toggleAmenity(this,'Water 24/7')">Water 24/7</button>
+          <button class="tag" onclick="toggleAmenity(this,'Electricity')">Electricity</button>
+        </div>
+      </div>
+      <div class="form-group"><label>Description (optional)</label><textarea id="pDesc" rows="2" placeholder="Describe the room, nearby landmarks, transport…" style="resize:vertical"></textarea></div>
+      <button class="btn-primary" id="postBtn" onclick="doPostRoom()">🏠 Post my room</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:5050/api';
+let authToken = localStorage.getItem('ghk_token') || null;
+let currentUser = JSON.parse(localStorage.getItem('ghk_user') || 'null');
+let userFavs = new Set();
+let activeTags = new Set();
+let selectedAmenities = new Set();
+let allRooms = [];
+
+// ── INIT ──────────────────────────────────────────────────
+async function init() {
+  updateNav();
+  await Promise.all([loadStats(), loadRooms(), loadFavs()]);
+}
+
+// ── API HELPERS ───────────────────────────────────────────
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+  const res = await fetch(API + path, { ...opts, headers: { ...headers, ...(opts.headers || {}) } });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+// ── STATS ─────────────────────────────────────────────────
+async function loadStats() {
+  try {
+    const s = await api('/stats');
+    document.getElementById('statRooms').textContent = s.rooms;
+    document.getElementById('statCities').textContent = s.cities;
+    document.getElementById('statUsers').textContent = s.users;
+  } catch(e) {}
+}
+
+// ── ROOMS ─────────────────────────────────────────────────
+async function loadRooms() {
+  try {
+    allRooms = await api('/rooms');
+    renderRooms(allRooms);
+  } catch(e) {
+    document.getElementById('listings').innerHTML = '<div class="empty"><div class="ico">⚠️</div><p>Could not load rooms. Is the backend running?</p></div>';
+  }
+}
+
+function filterRooms() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const city = document.getElementById('cityFilter').value;
+  const maxP = parseInt(document.getElementById('priceFilter').value) || 999999;
+  const type = document.getElementById('typeFilter').value;
+  const res = allRooms.filter(r => {
+    const s = !search || (r.title + r.area + r.city).toLowerCase().includes(search);
+    const c = !city || r.city === city;
+    const p = r.price <= maxP;
+    const t = !type || r.type === type;
+    const a = [...activeTags].every(tag => r.amenities.includes(tag));
+    return s && c && p && t && a;
+  });
+  renderRooms(res);
+}
+
+function renderRooms(rooms) {
+  const grid = document.getElementById('listings');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('resultsInfo').textContent = `${rooms.length} room${rooms.length !== 1 ? 's' : ''}`;
+  if (!rooms.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = rooms.map(r => roomCard(r)).join('');
+}
+
+function colorFor(city) {
+  const m = { Kathmandu:'#0f7a6e,#2ec4b6', Pokhara:'#185fa5,#5ba3d9', Lalitpur:'#6b3fa0,#b06ed4', Bhaktapur:'#ba7517,#ef9f27', Chitwan:'#3b6d11,#97c459' };
+  return m[city] || '#0f7a6e,#1d9e75';
+}
+
+function badgeHtml(b) {
+  if (!b) return '';
+  const cls = { Popular:'badge-popular', Furnished:'badge-furnished', Hot:'badge-hot', Budget:'badge-budget' }[b] || 'badge-popular';
+  return `<span class="badge ${cls}">${b}</span>`;
+}
+
+function roomCard(r) {
+  const isFav = userFavs.has(r.id);
+  const days = Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000);
+  const posted = days === 0 ? 'Today' : days === 1 ? '1 day ago' : `${days} days ago`;
+  return `<div class="card" onclick="openDetail(${r.id})">
+    <div class="card-img" style="background:linear-gradient(135deg,${colorFor(r.city)})">${r.emoji || '🏠'}${badgeHtml(r.badge)}</div>
+    <div class="card-body">
+      <div class="card-title">${r.title}</div>
+      <div class="card-loc">📍 ${r.area}, ${r.city} · ⭐ ${r.rating}</div>
+      <div class="card-price">Rs ${r.price.toLocaleString()} <span>/ month</span></div>
+      <div class="card-chips">${r.amenities.slice(0,3).map(a=>`<span class="chip">${a}</span>`).join('')}<span class="chip">${r.type}</span></div>
+      <div class="card-footer">
+        <span class="posted">${posted}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="fav-btn${isFav?' active':''}" onclick="event.stopPropagation();toggleFav(${r.id},this)" aria-label="${isFav?'Remove favourite':'Save room'}">${isFav?'❤️':'🤍'}</button>
+          <button class="contact-btn" onclick="event.stopPropagation();openDetail(${r.id})">Details</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── DETAIL ────────────────────────────────────────────────
+async function openDetail(id) {
+  const r = allRooms.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('detailTitle').textContent = r.title;
+  document.getElementById('detailSub').textContent = `${r.area}, ${r.city}`;
+  document.getElementById('detailBody').innerHTML = `
+    <div class="detail-grid">
+      <div class="detail-item"><label>Monthly rent</label><span style="color:var(--teal);font-weight:700;font-size:1.1rem">Rs ${r.price.toLocaleString()}</span></div>
+      <div class="detail-item"><label>Room type</label><span>${r.type} room</span></div>
+      <div class="detail-item"><label>Rating</label><span>⭐ ${r.rating}/5.0</span></div>
+      <div class="detail-item"><label>City</label><span>${r.city}</span></div>
+    </div>
+    ${r.description ? `<div class="detail-desc">${r.description}</div>` : ''}
+    <div style="font-size:.72rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Amenities</div>
+    <div class="amenity-list">${r.amenities.map(a=>`<span class="amenity-pill">${a}</span>`).join('')}</div>
+    <div class="phone-bar">
+      <div><div style="font-size:.72rem;color:var(--text3);margin-bottom:2px">Landlord contact</div><div class="phone-num">📞 ${r.contact_phone || 'Not listed'}</div></div>
+      ${r.contact_phone ? `<button class="copy-btn" onclick="copyPhone('${r.contact_phone}')">Copy</button>` : ''}
+    </div>
+    <button class="btn-primary" style="margin-top:.25rem" onclick="saveFavFromDetail(${r.id})">
+      ${userFavs.has(r.id) ? '❤️ Saved to favourites' : '🤍 Save to favourites'}
+    </button>`;
+  openModal('detailOverlay');
+}
+
+function copyPhone(phone) {
+  navigator.clipboard.writeText(phone).then(() => toast('📋 Phone number copied!')).catch(() => toast('Phone: ' + phone));
+}
+
+function saveFavFromDetail(id) {
+  toggleFav(id, null);
+  closeModal('detailOverlay');
+}
+
+// ── FAVOURITES ────────────────────────────────────────────
+async function loadFavs() {
+  if (!authToken) return;
+  try {
+    const favIds = await api('/favourites');
+    userFavs = new Set(favIds);
+  } catch(e) {}
+}
+
+async function toggleFav(id, btn) {
+  if (!authToken) { openModal('authOverlay'); switchAuth('login'); toast('💡 Log in to save favourites'); return; }
+  const wasFav = userFavs.has(id);
+  try {
+    await api(`/favourites/${id}`, { method: wasFav ? 'DELETE' : 'POST' });
+    if (wasFav) { userFavs.delete(id); toast('Removed from favourites'); }
+    else { userFavs.add(id); toast('❤️ Saved to favourites'); }
+    filterRooms();
+  } catch(e) { toast('Could not update favourites'); }
+}
+
+// ── AUTH ──────────────────────────────────────────────────
+function updateNav() {
+  const el = document.getElementById('navRight');
+  if (currentUser) {
+    el.innerHTML = `<span class="user-chip">👤 ${currentUser.first}</span>
+      <button class="btn-outline" onclick="openAdmin()">Admin</button>
+      <button class="btn-logout" onclick="logout()">Log out</button>`;
+  } else {
+    el.innerHTML = `<button class="btn-outline" onclick="openModal('authOverlay');switchAuth('login')">Log in</button>
+      <button class="btn-white" onclick="openModal('authOverlay');switchAuth('signup')">Sign up</button>`;
+  }
+}
+
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginErr');
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!email || !password) { showErr(errEl, 'Please fill in both fields'); return; }
+  btn.innerHTML = '<span class="spinner"></span>Logging in…';
+  btn.disabled = true;
+  try {
+    const data = await api('/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('ghk_token', authToken);
+    localStorage.setItem('ghk_user', JSON.stringify(currentUser));
+    closeModal('authOverlay');
+    updateNav();
+    await loadFavs();
+    filterRooms();
+    await loadStats();
+    toast(`✅ Welcome back, ${currentUser.first}!`);
+  } catch(e) {
+    showErr(errEl, e.message);
+  } finally {
+    btn.innerHTML = 'Log in to GharKhoji';
+    btn.disabled = false;
+  }
+}
+
+async function doSignup() {
+  const btn = document.getElementById('signupBtn');
+  const errEl = document.getElementById('signupErr');
+  const body = {
+    first: document.getElementById('sfirst').value.trim(),
+    last: document.getElementById('slast').value.trim(),
+    phone: document.getElementById('sphone').value.trim(),
+    email: document.getElementById('semail').value.trim(),
+    password: document.getElementById('spass').value,
+  };
+  if (!Object.values(body).every(Boolean)) { showErr(errEl, 'Please fill in all fields'); return; }
+  btn.innerHTML = '<span class="spinner"></span>Creating account…';
+  btn.disabled = true;
+  try {
+    const data = await api('/signup', { method: 'POST', body: JSON.stringify(body) });
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('ghk_token', authToken);
+    localStorage.setItem('ghk_user', JSON.stringify(currentUser));
+    closeModal('authOverlay');
+    updateNav();
+    await loadStats();
+    toast(`🎉 Welcome to GharKhoji, ${currentUser.first}!`);
+  } catch(e) {
+    showErr(errEl, e.message);
+  } finally {
+    btn.innerHTML = 'Create my account';
+    btn.disabled = false;
+  }
+}
+
+function logout() {
+  authToken = null; currentUser = null; userFavs = new Set();
+  localStorage.removeItem('ghk_token');
+  localStorage.removeItem('ghk_user');
+  updateNav();
+  filterRooms();
+  toast('Logged out. See you soon! 👋');
+}
+
+// ── POST ROOM ─────────────────────────────────────────────
+function openPostRoom() {
+  if (!authToken) { openModal('authOverlay'); switchAuth('login'); toast('💡 Log in to post a room'); return; }
+  openModal('postOverlay');
+}
+
+function toggleAmenity(el, name) {
+  if (selectedAmenities.has(name)) { selectedAmenities.delete(name); el.classList.remove('active'); }
+  else { selectedAmenities.add(name); el.classList.add('active'); }
+}
+
+async function doPostRoom() {
+  const btn = document.getElementById('postBtn');
+  const errEl = document.getElementById('postErr');
+  const body = {
+    city: document.getElementById('pCity').value,
+    area: document.getElementById('pArea').value.trim(),
+    title: document.getElementById('pTitle').value.trim(),
+    price: document.getElementById('pPrice').value,
+    type: document.getElementById('pType').value,
+    contact_phone: document.getElementById('pPhone').value.trim(),
+    description: document.getElementById('pDesc').value.trim(),
+    amenities: [...selectedAmenities],
+    emoji: '🏠',
+  };
+  if (!body.area || !body.title || !body.price || !body.contact_phone) {
+    showErr(errEl, 'Please fill in all required fields'); return;
+  }
+  btn.innerHTML = '<span class="spinner"></span>Posting…';
+  btn.disabled = true;
+  try {
+    await api('/rooms', { method: 'POST', body: JSON.stringify(body) });
+    closeModal('postOverlay');
+    selectedAmenities = new Set();
+    document.querySelectorAll('#amenityPickers .tag').forEach(t => t.classList.remove('active'));
+    await loadRooms();
+    await loadStats();
+    toast('🏠 Your room is now live!');
+  } catch(e) {
+    showErr(errEl, e.message);
+  } finally {
+    btn.innerHTML = '🏠 Post my room';
+    btn.disabled = false;
+  }
+}
+
+// ── ADMIN ─────────────────────────────────────────────────
+async function openAdmin() {
+  try {
+    const users = await fetch(API + '/admin/users', { headers: { 'X-Admin-Secret': 'ghk_admin_2024' } }).then(r => r.json());
+    document.getElementById('detailTitle').textContent = 'Registered users';
+    document.getElementById('detailSub').textContent = `${users.length} total members`;
+    document.getElementById('detailBody').innerHTML = users.length
+      ? `<table class="admin-table"><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Joined</th></tr></thead><tbody>
+          ${users.map(u => `<tr><td>${u.id}</td><td>${u.first} ${u.last}</td><td>${u.phone}</td><td>${u.email}</td><td>${new Date(u.created_at).toLocaleDateString('en-NP')}</td></tr>`).join('')}
+        </tbody></table>`
+      : '<p style="color:var(--text3);text-align:center;padding:1rem">No users yet</p>';
+    openModal('detailOverlay');
+  } catch(e) { toast('Could not load admin data'); }
+}
+
+// ── MODAL HELPERS ─────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function bgClose(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+function switchAuth(view) {
+  document.getElementById('loginView').style.display = view === 'login' ? '' : 'none';
+  document.getElementById('signupView').style.display = view === 'signup' ? '' : 'none';
+  document.getElementById('loginErr').style.display = 'none';
+  document.getElementById('signupErr').style.display = 'none';
+}
+
+function toggleTag(el, tag) {
+  if (activeTags.has(tag)) { activeTags.delete(tag); el.classList.remove('active'); }
+  else { activeTags.add(tag); el.classList.add('active'); }
+  filterRooms();
+}
+
+function showErr(el, msg) { el.textContent = msg; el.style.display = 'block'; }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+init();
+</script>

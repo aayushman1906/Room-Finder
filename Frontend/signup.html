@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .auth-shell {
+      min-height: calc(100vh - var(--nav-height));
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .auth-visual {
+      background:
+        linear-gradient(150deg, rgba(15, 23, 42, 0.88), rgba(15, 118, 110, 0.82)),
+        url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1400&auto=format&fit=crop") center/cover;
+      color: #fff;
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-visual h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+    .auth-visual p { color: rgba(255,255,255,0.88); max-width: 420px; }
+    .auth-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 490px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+    .role-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .role-option {
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+    }
+    .role-option input { display: none; }
+    .role-option strong { display: block; font-size: 0.94rem; margin-top: 4px; }
+    .role-option small { font-size: 0.76rem; color: var(--text-muted); }
+    .role-option.active {
+      border-color: var(--primary);
+      background: var(--primary-50);
+    }
+    @media (max-width: 860px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <h1>Join GharKhoji Nepal</h1>
+      <p>Choose whether you're searching for a room or listing your property. You can switch roles anytime from your profile.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:6px">Create Free Account</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px">Select your account type to personalize your dashboard.</p>
+
+        <form id="signupForm">
+          <div class="role-picker" id="rolePicker">
+            <label class="role-option active" data-role="RENTER">
+              <input type="radio" name="role" value="RENTER" checked>
+              <span style="font-size:1.5rem">🎒</span>
+              <strong>I'm a Renter</strong>
+              <small>Find & save rooms</small>
+            </label>
+            <label class="role-option" data-role="OWNER">
+              <input type="radio" name="role" value="OWNER">
+              <span style="font-size:1.5rem">🏢</span>
+              <strong>I'm a House Owner</strong>
+              <small>List & manage rooms</small>
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Aayush Thapa" required>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="98XXXXXXXX">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6">
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" placeholder="Repeat password" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px" id="signupBtn">Create Account</button>
+        </form>
+
+        <p style="text-align:center;font-size:0.88rem;color:var(--text-muted);margin-top:20px">
+          Already have an account? <a href="login.html" style="color:var(--primary);font-weight:700">Log In</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

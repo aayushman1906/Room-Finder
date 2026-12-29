@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .profile-wrap { max-width: 700px; margin: 38px auto; padding: 0 20px; }
+    .profile-top { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .profile-avatar-lg {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff; font-size: 1.7rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main class="profile-wrap">
+    <div class="card">
+      <div class="profile-top">
+        <div class="profile-avatar-lg" id="pAvatar">U</div>
+        <div>
+          <h1 style="font-size:1.45rem;font-weight:800" id="pDisplayName">My Profile</h1>
+          <p style="color:var(--text-muted);font-size:0.88rem" id="pDisplayEmail"></p>
+        </div>
+      </div>
+
+      <form id="profileForm">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pName">Full Name</label>
+            <input type="text" id="pName" required>
+          </div>
+          <div class="field">
+            <label for="pPhone">Phone Number</label>
+            <input type="tel" id="pPhone" placeholder="98XXXXXXXX">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pRole">Account Role</label>
+          <select id="pRole">
+            <option value="RENTER">🎒 Renter (Searching for rooms & flats)</option>
+            <option value="OWNER">🏢 House Owner (Listing & managing properties)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pBio">Short Bio (shown on listings if you're an owner)</label>
+          <textarea id="pBio" rows="3" placeholder="Tell renters or owners a bit about yourself..."></textarea>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+        <h3 style="font-size:1rem;margin-bottom:12px">Change Password <span style="font-weight:400;color:var(--text-muted);font-size:0.84rem">(optional)</span></h3>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pCurrentPassword">Current Password</label>
+            <input type="password" id="pCurrentPassword" placeholder="Leave blank to keep current">
+          </div>
+          <div class="field">
+            <label for="pNewPassword">New Password</label>
+            <input type="password" id="pNewPassword" placeholder="Min. 6 characters">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px">
+          <button type="submit" class="btn btn-primary btn-lg" id="saveProfileBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

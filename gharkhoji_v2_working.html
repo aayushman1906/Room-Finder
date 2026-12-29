@@ -1,0 +1,526 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+:root{
+  --teal:#0F7A6E;--teal-mid:#1D9E75;--teal-light:#E1F5EE;
+  --text:var(--color-text-primary);--text2:var(--color-text-secondary);--text3:var(--color-text-tertiary);
+  --bg:var(--color-background-tertiary);--card:var(--color-background-primary);--border:var(--color-border-tertiary);
+  --rad:12px;
+}
+.hero{background:linear-gradient(135deg,#0c6b60 0%,#1d9e75 30%,#2ec4b6 65%,#b0622e 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpolygon points='40 0 80 40 40 80 0 40'/%3E%3C/g%3E%3C/svg%3E")}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;position:relative;z-index:2}
+.logo{color:#fff;font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.nav-right{display:flex;gap:8px;align-items:center}
+.btn-ol{background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.6);color:#fff;padding:6px 14px;border-radius:50px;cursor:pointer;font-size:0.8rem;font-weight:500}
+.btn-wh{background:#fff;border:none;color:#0F7A6E;padding:6px 14px;border-radius:50px;cursor:pointer;font-size:0.8rem;font-weight:700}
+.btn-lo{background:rgba(255,80,80,0.25);border:1.5px solid rgba(255,160,160,0.5);color:#fff;padding:5px 11px;border-radius:50px;cursor:pointer;font-size:0.77rem}
+.uchip{background:rgba(255,255,255,0.22);color:#fff;border:1.5px solid rgba(255,255,255,0.5);padding:5px 12px;border-radius:50px;font-size:0.8rem;font-weight:600}
+.hero-body{text-align:center;padding:1.5rem 1.5rem 2rem;position:relative;z-index:2}
+.hero-body h1{color:#fff;font-size:1.9rem;font-weight:800;line-height:1.2;margin-bottom:.4rem;text-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.hero-body p{color:rgba(255,255,255,0.88);font-size:.87rem;margin-bottom:1.4rem}
+.sbar{background:#fff;border-radius:13px;padding:10px 13px;display:flex;gap:9px;align-items:center;max-width:540px;margin:0 auto;box-shadow:0 8px 28px rgba(0,0,0,0.18)}
+.sbar input{border:none;outline:none;flex:1;font-size:.86rem;color:#1a1a2e;background:transparent}
+.sbar input::placeholder{color:#718096}
+.sbtn{background:linear-gradient(135deg,#0f7a6e,#2ec4b6);border:none;color:#fff;padding:7px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.8rem;white-space:nowrap}
+.statsbar{display:flex;gap:1.5rem;padding:.7rem 1.5rem;background:linear-gradient(90deg,rgba(225,245,238,.85),rgba(250,238,218,.6));border-bottom:0.5px solid var(--border);flex-wrap:wrap}
+.stat .sn{font-size:1.1rem;font-weight:700;color:#0F7A6E}
+.stat .sl{font-size:.69rem;color:var(--text3);font-weight:500}
+.fbar{background:var(--card);border-bottom:0.5px solid var(--border);padding:.7rem 1.5rem}
+.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.flabel{font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.fsel{border:1.5px solid var(--border);border-radius:8px;padding:5px 22px 5px 8px;font-size:.78rem;color:var(--text);background:var(--card);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24'%3E%3Cpath fill='%23718096' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center;outline:none}
+.fsel:focus{border-color:#1D9E75}
+.ftag{background:#E1F5EE;color:#085041;border:none;border-radius:50px;padding:4px 10px;font-size:.74rem;font-weight:600;cursor:pointer}
+.ftag:hover,.ftag.on{background:#0F7A6E;color:#fff}
+.postbtn{margin-left:auto;background:linear-gradient(135deg,#0f7a6e,#1d9e75);color:#fff;border:none;border-radius:8px;padding:6px 13px;font-size:.78rem;font-weight:700;cursor:pointer}
+.rinfo{font-size:.75rem;color:var(--text3)}
+.main{padding:1rem 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.9rem}
+.card{background:var(--card);border-radius:var(--rad);overflow:hidden;border:0.5px solid var(--border);cursor:pointer;transition:transform .18s}
+.card:hover{transform:translateY(-2px)}
+.cimg{height:145px;position:relative;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.bdg{position:absolute;top:8px;left:8px;color:#fff;padding:2px 8px;border-radius:50px;font-size:.68rem;font-weight:700}
+.bdg-p{background:rgba(15,122,110,.9)} .bdg-f{background:rgba(186,117,23,.9)} .bdg-h{background:rgba(216,90,48,.9)} .bdg-b{background:rgba(90,90,110,.9)}
+.cbody{padding:.85rem}
+.ctitle{font-weight:700;color:var(--text);font-size:.9rem;margin-bottom:3px;line-height:1.3}
+.cloc{font-size:.74rem;color:var(--text3);margin-bottom:6px}
+.cprice{font-size:1rem;font-weight:700;color:#0F7A6E;margin-bottom:6px}
+.cprice span{font-size:.72rem;color:var(--text3);font-weight:400}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:var(--bg);border:0.5px solid var(--border);border-radius:6px;padding:2px 6px;font-size:.68rem;color:var(--text2)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:0.5px solid var(--border)}
+.cposted{font-size:.68rem;color:var(--text3)}
+.favbtn{background:none;border:none;cursor:pointer;font-size:1rem;padding:2px;line-height:1}
+.ctactbtn{background:linear-gradient(135deg,#0f7a6e,#1d9e75);color:#fff;border:none;border-radius:7px;padding:4px 11px;font-size:.73rem;font-weight:600;cursor:pointer}
+
+/* modals as normal-flow faux-viewport */
+.mwrap{display:none;min-height:420px;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;padding:1rem;border-radius:var(--rad)}
+.mwrap.open{display:flex}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:460px;overflow:hidden;border:0.5px solid var(--border)}
+.mhdr{background:linear-gradient(135deg,#0f7a6e,#2ec4b6);padding:1.25rem 1.4rem;color:#fff;position:relative}
+.mhdr h2{font-size:1.15rem;font-weight:700;margin-bottom:2px}
+.mhdr p{font-size:.82rem;opacity:.9}
+.mclose{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.2);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.mbody{padding:1.2rem 1.4rem}
+.fg{margin-bottom:.8rem}
+.fg label{display:block;font-size:.76rem;font-weight:600;color:var(--text2);margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;font-size:.84rem;color:var(--text);outline:none;background:var(--card);font-family:inherit}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#1D9E75}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mprimary{width:100%;background:linear-gradient(135deg,#0f7a6e,#2ec4b6);border:none;color:#fff;padding:10px;border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;margin-top:2px}
+.msw{text-align:center;margin-top:.8rem;font-size:.77rem;color:var(--text3)}
+.msw a{color:#0F7A6E;font-weight:600;cursor:pointer}
+.dvdr{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--text3);font-size:.73rem}
+.dvdr::before,.dvdr::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.errmsg{background:#fef2f2;border:0.5px solid #fecaca;border-radius:7px;padding:7px 11px;font-size:.77rem;color:#dc2626;margin-bottom:.7rem;display:none}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+.empty .ei{font-size:2.2rem;margin-bottom:.6rem}
+.empty h3{color:var(--text2);font-size:.95rem;margin-bottom:.3rem}
+.dtgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:.65rem 0}
+.dti label{font-size:.68rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;display:block}
+.dti span{font-size:.86rem;color:var(--text);font-weight:500}
+.dtdesc{font-size:.81rem;color:var(--text2);line-height:1.6;margin:.4rem 0 .65rem}
+.apills{display:flex;gap:5px;flex-wrap:wrap;margin:.4rem 0 .65rem}
+.apill{background:#E1F5EE;color:#085041;border-radius:50px;padding:3px 9px;font-size:.72rem;font-weight:600}
+.phonebar{background:var(--bg);border:0.5px solid #E1F5EE;border-radius:9px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;margin:.65rem 0}
+.phoneno{font-size:1rem;font-weight:700;color:#0F7A6E}
+.cpybtn{background:#0F7A6E;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:.72rem;cursor:pointer;font-weight:600}
+.admtbl{width:100%;border-collapse:collapse;font-size:.77rem}
+.admtbl th{background:#E1F5EE;color:#085041;padding:7px 9px;text-align:left;font-weight:700}
+.admtbl td{padding:6px 9px;border-bottom:0.5px solid var(--border);color:var(--text2)}
+.toast{position:absolute;bottom:1rem;right:1rem;background:#1a2e2a;color:#fff;padding:10px 16px;border-radius:9px;font-size:.81rem;font-weight:600;z-index:99;display:none;max-width:280px;line-height:1.4;border:0.5px solid rgba(255,255,255,0.1)}
+.toast.show{display:block}
+</style>
+
+<h2 class="sr-only">GharKhoji — Nepal room finder with persistent database, real auth, and filters</h2>
+
+<div style="position:relative">
+
+<div class="hero">
+  <div class="nav">
+    <div class="logo">🏔 GharKhoji</div>
+    <div class="nav-right" id="navRight">
+      <button class="btn-ol" onclick="showModal('authWrap');showView('loginV')">Log in</button>
+      <button class="btn-wh" onclick="showModal('authWrap');showView('signupV')">Sign up</button>
+    </div>
+  </div>
+  <div class="hero-body">
+    <h1>Find your perfect room<br>across Nepal 🇳🇵</h1>
+    <p>Verified listings in Kathmandu, Pokhara, Lalitpur, Chitwan & beyond</p>
+    <div class="sbar">
+      <i class="ti ti-search" style="color:#718096;font-size:16px" aria-hidden="true"></i>
+      <input type="text" id="si" placeholder="Search by area, city, or landmark…" oninput="applyFilters()">
+      <button class="sbtn" onclick="applyFilters()">Search</button>
+    </div>
+  </div>
+</div>
+
+<div class="statsbar">
+  <div class="stat"><div class="sn" id="stR">…</div><div class="sl">Active rooms</div></div>
+  <div class="stat"><div class="sn" id="stC">5</div><div class="sl">Cities</div></div>
+  <div class="stat"><div class="sn" id="stU">…</div><div class="sl">Members</div></div>
+  <div class="stat"><div class="sn">4.8 ⭐</div><div class="sl">Avg rating</div></div>
+</div>
+
+<div class="fbar">
+  <div class="filters">
+    <span class="flabel">Filter:</span>
+    <select class="fsel" id="fCity" onchange="applyFilters()">
+      <option value="">All cities</option>
+      <option value="Kathmandu">Kathmandu</option>
+      <option value="Pokhara">Pokhara</option>
+      <option value="Lalitpur">Lalitpur</option>
+      <option value="Bhaktapur">Bhaktapur</option>
+      <option value="Chitwan">Chitwan</option>
+    </select>
+    <select class="fsel" id="fPrice" onchange="applyFilters()">
+      <option value="">Any price</option>
+      <option value="5000">Under Rs 5,000</option>
+      <option value="10000">Under Rs 10,000</option>
+      <option value="15000">Under Rs 15,000</option>
+      <option value="20000">Under Rs 20,000</option>
+    </select>
+    <select class="fsel" id="fType" onchange="applyFilters()">
+      <option value="">All types</option>
+      <option value="Single">Single room</option>
+      <option value="Double">Double room</option>
+      <option value="Flat">Full flat</option>
+    </select>
+    <button class="ftag" onclick="toggleTag(this,'WiFi')">WiFi</button>
+    <button class="ftag" onclick="toggleTag(this,'Furnished')">Furnished</button>
+    <button class="ftag" onclick="toggleTag(this,'Parking')">Parking</button>
+    <button class="ftag" onclick="toggleTag(this,'Water 24/7')">Water 24/7</button>
+    <span class="rinfo" id="rinfo"></span>
+    <button class="postbtn" onclick="onPostClick()">+ Post a room</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="grid" id="listings"><div class="empty"><div class="ei">⏳</div><p>Loading rooms…</p></div></div>
+  <div class="empty" id="emptyState" style="display:none"><div class="ei">🏠</div><h3>No rooms found</h3><p>Try adjusting your filters</p></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="mwrap" id="authWrap">
+  <div class="modal">
+    <div id="loginV">
+      <div class="mhdr">
+        <button class="mclose" onclick="hideModal('authWrap')">✕</button>
+        <h2>Welcome back</h2>
+        <p>Log in to save favourites & contact landlords</p>
+      </div>
+      <div class="mbody">
+        <div class="errmsg" id="lerr"></div>
+        <div class="fg"><label>Email</label><input type="email" id="lemail" placeholder="you@email.com"></div>
+        <div class="fg"><label>Password</label><input type="password" id="lpass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="mprimary" id="lbtn" onclick="doLogin()">Log in to GharKhoji</button>
+        <div class="dvdr">or</div>
+        <div class="msw">No account? <a onclick="showView('signupV')">Sign up free →</a></div>
+      </div>
+    </div>
+    <div id="signupV" style="display:none">
+      <div class="mhdr">
+        <button class="mclose" onclick="hideModal('authWrap')">✕</button>
+        <h2>Create account</h2>
+        <p>Join thousands finding rooms across Nepal</p>
+      </div>
+      <div class="mbody">
+        <div class="errmsg" id="serr"></div>
+        <div class="frow">
+          <div class="fg"><label>First name</label><input type="text" id="sfn" placeholder="Hari"></div>
+          <div class="fg"><label>Last name</label><input type="text" id="sln" placeholder="Thapa"></div>
+        </div>
+        <div class="fg"><label>Phone</label><input type="tel" id="sph" placeholder="98XXXXXXXX"></div>
+        <div class="fg"><label>Email</label><input type="email" id="sem" placeholder="you@email.com"></div>
+        <div class="fg"><label>Password</label><input type="password" id="spw" placeholder="Create a strong password" onkeydown="if(event.key==='Enter')doSignup()"></div>
+        <button class="mprimary" id="sbtn" onclick="doSignup()">Create my account</button>
+        <div class="dvdr">or</div>
+        <div class="msw">Have an account? <a onclick="showView('loginV')">Log in →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="mwrap" id="detailWrap">
+  <div class="modal" style="max-width:490px">
+    <div class="mhdr" id="dhdr">
+      <button class="mclose" onclick="hideModal('detailWrap')">✕</button>
+      <h2 id="dtitle">Room details</h2>
+      <p id="dsub"></p>
+    </div>
+    <div class="mbody" id="dbody"></div>
+  </div>
+</div>
+
+<!-- POST MODAL -->
+<div class="mwrap" id="postWrap">
+  <div class="modal" style="max-width:490px">
+    <div class="mhdr">
+      <button class="mclose" onclick="hideModal('postWrap')">✕</button>
+      <h2>List your room</h2>
+      <p>Reach thousands of renters across Nepal</p>
+    </div>
+    <div class="mbody">
+      <div class="errmsg" id="perr"></div>
+      <div class="frow">
+        <div class="fg"><label>City</label>
+          <select id="pCity"><option value="Kathmandu">Kathmandu</option><option value="Pokhara">Pokhara</option><option value="Lalitpur">Lalitpur</option><option value="Bhaktapur">Bhaktapur</option><option value="Chitwan">Chitwan</option></select>
+        </div>
+        <div class="fg"><label>Area / Tole</label><input type="text" id="pArea" placeholder="Thamel"></div>
+      </div>
+      <div class="fg"><label>Listing title</label><input type="text" id="pTitle" placeholder="Spacious double room near college"></div>
+      <div class="frow">
+        <div class="fg"><label>Monthly rent (Rs)</label><input type="number" id="pPrice" placeholder="8000"></div>
+        <div class="fg"><label>Type</label><select id="pType"><option value="Single">Single room</option><option value="Double">Double room</option><option value="Flat">Full flat</option></select></div>
+      </div>
+      <div class="fg"><label>Contact phone</label><input type="tel" id="pPhone" placeholder="98XXXXXXXX"></div>
+      <div class="fg"><label>Amenities</label>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px" id="aPickers">
+          <button class="ftag" onclick="toggleAm(this,'WiFi')">WiFi</button>
+          <button class="ftag" onclick="toggleAm(this,'Furnished')">Furnished</button>
+          <button class="ftag" onclick="toggleAm(this,'Parking')">Parking</button>
+          <button class="ftag" onclick="toggleAm(this,'Water 24/7')">Water 24/7</button>
+          <button class="ftag" onclick="toggleAm(this,'Electricity')">Electricity</button>
+        </div>
+      </div>
+      <div class="fg"><label>Description (optional)</label><textarea id="pDesc" rows="2" placeholder="Describe the room…" style="resize:vertical"></textarea></div>
+      <button class="mprimary" id="pbtn" onclick="doPost()">🏠 Post my room</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const SEED = [
+  {id:1,title:'Cozy single room in Thamel',city:'Kathmandu',area:'Thamel',price:6500,type:'Single',amenities:['WiFi','Water 24/7','Furnished'],desc:'Well-furnished single room with attached bathroom near Thamel Chowk.',phone:'9841234567',emoji:'🏘',badge:'Popular',rating:4.7,ts:Date.now()-172800000},
+  {id:2,title:'Spacious double room near Pashupatinath',city:'Kathmandu',area:'Gaushala',price:9500,type:'Double',amenities:['WiFi','Parking','Furnished'],desc:'Large double room with balcony, 5 min from Pashupatinath Temple.',phone:'9812345678',emoji:'🏠',badge:'Furnished',rating:4.5,ts:Date.now()-86400000},
+  {id:3,title:'Bright flat with mountain view',city:'Pokhara',area:'Lakeside',price:12000,type:'Flat',amenities:['WiFi','Water 24/7','Parking'],desc:'Beautiful flat overlooking Phewa Lake with Annapurna views.',phone:'9856789012',emoji:'🏔',badge:'Hot',rating:4.9,ts:Date.now()-259200000},
+  {id:4,title:'Affordable room near Patan Durbar',city:'Lalitpur',area:'Patan',price:4500,type:'Single',amenities:['Water 24/7'],desc:'Budget-friendly single room walking distance to Patan Durbar Square.',phone:'9823456789',emoji:'🏡',badge:'Budget',rating:4.2,ts:Date.now()-432000000},
+  {id:5,title:'Modern flat in Bhaktapur',city:'Bhaktapur',area:'Suryavinayak',price:13500,type:'Flat',amenities:['WiFi','Furnished','Parking'],desc:'Newly built flat with modern amenities in a quiet neighborhood.',phone:'9867890123',emoji:'🏛',badge:'Furnished',rating:4.6,ts:Date.now()-43200000},
+  {id:6,title:'Quiet double room near Ring Road',city:'Kathmandu',area:'Koteshwor',price:8000,type:'Double',amenities:['WiFi','Water 24/7'],desc:'Peaceful double room in a secure building with easy Ring Road access.',phone:'9845678901',emoji:'🛏',badge:null,rating:4.3,ts:Date.now()-345600000},
+  {id:7,title:'Jungle-view room in Chitwan',city:'Chitwan',area:'Sauraha',price:5500,type:'Single',amenities:['WiFi','Water 24/7'],desc:'Immerse yourself in nature with this jungle-view room near Chitwan National Park.',phone:'9834567890',emoji:'🌿',badge:'Hot',rating:4.8,ts:Date.now()-172800000},
+  {id:8,title:'Student-friendly room near TU',city:'Kathmandu',area:'Kirtipur',price:3800,type:'Single',amenities:['WiFi','Water 24/7'],desc:'Perfect for students — walking distance to Tribhuvan University campus.',phone:'9878901234',emoji:'🎓',badge:'Budget',rating:4.1,ts:Date.now()-21600000},
+];
+
+let rooms=[], users=[], favs=new Set(), session=null, activeTags=new Set(), selAm=new Set();
+
+async function loadDB(){
+  try{
+    const [rr,uu,ss]=await Promise.all([
+      window.storage.get('ghk:rooms').catch(()=>null),
+      window.storage.get('ghk:users').catch(()=>null),
+      window.storage.get('ghk:session').catch(()=>null),
+    ]);
+    rooms = rr ? JSON.parse(rr.value) : SEED;
+    if(!rr) await window.storage.set('ghk:rooms', JSON.stringify(SEED));
+    users = uu ? JSON.parse(uu.value) : [];
+    if(ss){
+      const s=JSON.parse(ss.value);
+      if(s && s.exp > Date.now()){session=s;}
+      else{ await window.storage.delete('ghk:session').catch(()=>{}); }
+    }
+    if(session){
+      const ff=await window.storage.get('ghk:favs:'+session.id).catch(()=>null);
+      favs=new Set(ff?JSON.parse(ff.value):[]);
+    }
+  }catch(e){rooms=SEED;users=[];}
+  updateNav(); renderStats(); applyFilters();
+}
+
+async function saveRooms(){ await window.storage.set('ghk:rooms',JSON.stringify(rooms)); }
+async function saveUsers(){ await window.storage.set('ghk:users',JSON.stringify(users)); }
+async function saveFavs(){ if(session) await window.storage.set('ghk:favs:'+session.id,JSON.stringify([...favs])); }
+async function saveSession(){ await window.storage.set('ghk:session',JSON.stringify(session)); }
+
+function renderStats(){
+  document.getElementById('stR').textContent=rooms.length;
+  document.getElementById('stU').textContent=users.length;
+}
+
+function colorFor(city){
+  return{Kathmandu:'#0c6b60,#2ec4b6',Pokhara:'#185fa5,#5ba3d9',Lalitpur:'#6b3fa0,#b06ed4',Bhaktapur:'#ba7517,#ef9f27',Chitwan:'#3b6d11,#97c459'}[city]||'#0f7a6e,#1d9e75';
+}
+function bdgHtml(b){
+  if(!b)return'';
+  const c={Popular:'bdg-p',Furnished:'bdg-f',Hot:'bdg-h',Budget:'bdg-b'}[b]||'bdg-p';
+  return`<span class="bdg ${c}">${b}</span>`;
+}
+function timeAgo(ts){
+  const d=Math.floor((Date.now()-ts)/86400000);
+  return d===0?'Today':d===1?'1 day ago':`${d} days ago`;
+}
+
+function applyFilters(){
+  const q=(document.getElementById('si').value||'').toLowerCase();
+  const city=document.getElementById('fCity').value;
+  const mp=parseInt(document.getElementById('fPrice').value)||999999;
+  const tp=document.getElementById('fType').value;
+  const res=rooms.filter(r=>{
+    return(!q||(r.title+r.area+r.city).toLowerCase().includes(q))
+      &&(!city||r.city===city)&&(r.price<=mp)
+      &&(!tp||r.type===tp)
+      &&[...activeTags].every(t=>r.amenities.includes(t));
+  });
+  const grid=document.getElementById('listings');
+  const emp=document.getElementById('emptyState');
+  document.getElementById('rinfo').textContent=`${res.length} room${res.length!==1?'s':''}`;
+  if(!res.length){grid.innerHTML='';emp.style.display='block';return;}
+  emp.style.display='none';
+  grid.innerHTML=res.map(r=>{
+    const f=favs.has(r.id);
+    return`<div class="card" onclick="openDetail(${r.id})">
+      <div class="cimg" style="background:linear-gradient(135deg,${colorFor(r.city)})">${r.emoji||'🏠'}${bdgHtml(r.badge)}</div>
+      <div class="cbody">
+        <div class="ctitle">${r.title}</div>
+        <div class="cloc">📍 ${r.area}, ${r.city} · ⭐ ${r.rating}</div>
+        <div class="cprice">Rs ${r.price.toLocaleString()} <span>/ month</span></div>
+        <div class="chips">${r.amenities.slice(0,3).map(a=>`<span class="chip">${a}</span>`).join('')}<span class="chip">${r.type}</span></div>
+        <div class="cfoot">
+          <span class="cposted">${timeAgo(r.ts)}</span>
+          <div style="display:flex;gap:7px;align-items:center">
+            <button class="favbtn" onclick="event.stopPropagation();toggleFav(${r.id},this)" aria-label="Save">${f?'❤️':'🤍'}</button>
+            <button class="ctactbtn" onclick="event.stopPropagation();openDetail(${r.id})">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTag(el,tag){
+  if(activeTags.has(tag)){activeTags.delete(tag);el.classList.remove('on');}
+  else{activeTags.add(tag);el.classList.add('on');}
+  applyFilters();
+}
+function toggleAm(el,am){
+  if(selAm.has(am)){selAm.delete(am);el.classList.remove('on');}
+  else{selAm.add(am);el.classList.add('on');}
+}
+
+function openDetail(id){
+  const r=rooms.find(x=>x.id===id);
+  if(!r)return;
+  document.getElementById('dtitle').textContent=r.title;
+  document.getElementById('dsub').textContent=`${r.area}, ${r.city}`;
+  document.getElementById('dbody').innerHTML=`
+    <div class="dtgrid">
+      <div class="dti"><label>Monthly rent</label><span style="color:#0F7A6E;font-weight:700;font-size:1rem">Rs ${r.price.toLocaleString()}</span></div>
+      <div class="dti"><label>Type</label><span>${r.type} room</span></div>
+      <div class="dti"><label>Rating</label><span>⭐ ${r.rating}/5.0</span></div>
+      <div class="dti"><label>City</label><span>${r.city}</span></div>
+    </div>
+    ${r.desc?`<div class="dtdesc">${r.desc}</div>`:''}
+    <div style="font-size:.68rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">Amenities</div>
+    <div class="apills">${r.amenities.map(a=>`<span class="apill">${a}</span>`).join('')}</div>
+    <div class="phonebar">
+      <div><div style="font-size:.68rem;color:var(--text3);margin-bottom:1px">Landlord contact</div><div class="phoneno">📞 ${r.phone||'Not listed'}</div></div>
+      ${r.phone?`<button class="cpybtn" onclick="copyTxt('${r.phone}','Phone copied!')">Copy</button>`:''}
+    </div>
+    <button class="mprimary" style="margin-top:.2rem" onclick="toggleFav(${r.id},null);hideModal('detailWrap')">
+      ${favs.has(r.id)?'❤️ Saved to favourites':'🤍 Save to favourites'}
+    </button>`;
+  showModal('detailWrap');
+}
+
+async function toggleFav(id,btn){
+  if(!session){showModal('authWrap');showView('loginV');toast('💡 Log in to save favourites');return;}
+  if(favs.has(id)){favs.delete(id);toast('Removed from favourites');}
+  else{favs.add(id);toast('❤️ Saved to favourites');}
+  await saveFavs();
+  applyFilters();
+}
+
+function copyTxt(txt,msg){navigator.clipboard.writeText(txt).then(()=>toast('📋 '+msg)).catch(()=>toast(txt));}
+
+async function doLogin(){
+  const btn=document.getElementById('lbtn');
+  const err=document.getElementById('lerr');
+  const email=document.getElementById('lemail').value.trim();
+  const pw=document.getElementById('lpass').value;
+  if(!email||!pw){showErr(err,'Please fill in both fields');return;}
+  btn.innerHTML='<span class="spin"></span>Logging in…';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,400));
+  const u=users.find(x=>x.email===email);
+  if(!u||u.pw!==btoa(pw)){showErr(err,'Invalid email or password');btn.innerHTML='Log in to GharKhoji';btn.disabled=false;return;}
+  session={id:u.id,first:u.first,email:u.email,exp:Date.now()+7*86400000};
+  const ff=await window.storage.get('ghk:favs:'+u.id).catch(()=>null);
+  favs=new Set(ff?JSON.parse(ff.value):[]);
+  await saveSession();
+  hideModal('authWrap');
+  updateNav();applyFilters();renderStats();
+  toast(`✅ Welcome back, ${u.first}!`);
+  btn.innerHTML='Log in to GharKhoji';btn.disabled=false;
+}
+
+async function doSignup(){
+  const btn=document.getElementById('sbtn');
+  const err=document.getElementById('serr');
+  const fn=document.getElementById('sfn').value.trim();
+  const ln=document.getElementById('sln').value.trim();
+  const ph=document.getElementById('sph').value.trim();
+  const em=document.getElementById('sem').value.trim();
+  const pw=document.getElementById('spw').value;
+  if(!fn||!ln||!ph||!em||!pw){showErr(err,'Please fill in all fields');return;}
+  if(pw.length<6){showErr(err,'Password must be at least 6 characters');return;}
+  if(users.find(x=>x.email===em)){showErr(err,'This email is already registered');return;}
+  btn.innerHTML='<span class="spin"></span>Creating account…';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,500));
+  const id=Date.now();
+  const u={id,first:fn,last:ln,phone:ph,email:em,pw:btoa(pw),joined:new Date().toISOString()};
+  users.push(u);
+  await saveUsers();
+  session={id,first:fn,email:em,exp:Date.now()+7*86400000};
+  favs=new Set();
+  await saveSession();
+  hideModal('authWrap');
+  updateNav();renderStats();
+  toast(`🎉 Welcome to GharKhoji, ${fn}! Account created.`);
+  btn.innerHTML='Create my account';btn.disabled=false;
+}
+
+function onPostClick(){
+  if(!session){showModal('authWrap');showView('loginV');toast('💡 Log in to post a room');return;}
+  showModal('postWrap');
+}
+
+async function doPost(){
+  const btn=document.getElementById('pbtn');
+  const err=document.getElementById('perr');
+  const city=document.getElementById('pCity').value;
+  const area=document.getElementById('pArea').value.trim();
+  const title=document.getElementById('pTitle').value.trim();
+  const price=parseInt(document.getElementById('pPrice').value);
+  const type=document.getElementById('pType').value;
+  const phone=document.getElementById('pPhone').value.trim();
+  const desc=document.getElementById('pDesc').value.trim();
+  if(!area||!title||!price||!phone){showErr(err,'Please fill in all required fields');return;}
+  btn.innerHTML='<span class="spin"></span>Posting…';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,400));
+  const EMOJIS={Kathmandu:'🏘',Pokhara:'🏔',Lalitpur:'🏛',Bhaktapur:'🏡',Chitwan:'🌿'};
+  const r={id:Date.now(),title,city,area,price,type,amenities:[...selAm],desc,phone,emoji:EMOJIS[city]||'🏠',badge:null,rating:4.5,ts:Date.now(),postedBy:session.id};
+  rooms.unshift(r);
+  await saveRooms();
+  renderStats();applyFilters();
+  document.getElementById('pArea').value='';document.getElementById('pTitle').value='';
+  document.getElementById('pPrice').value='';document.getElementById('pPhone').value='';
+  document.getElementById('pDesc').value='';
+  selAm=new Set();
+  document.querySelectorAll('#aPickers .ftag').forEach(t=>t.classList.remove('on'));
+  hideModal('postWrap');
+  toast('🏠 Your room is now live!');
+  btn.innerHTML='🏠 Post my room';btn.disabled=false;
+}
+
+async function openAdmin(){
+  document.getElementById('dtitle').textContent='Registered users';
+  document.getElementById('dsub').textContent=`${users.length} total member${users.length!==1?'s':''}`;
+  document.getElementById('dbody').innerHTML=users.length
+    ?`<div style="overflow-x:auto"><table class="admtbl"><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Joined</th></tr></thead><tbody>
+        ${users.map(u=>`<tr><td>${u.first} ${u.last}</td><td>${u.phone}</td><td>${u.email}</td><td>${new Date(u.joined).toLocaleDateString('en-NP')}</td></tr>`).join('')}
+      </tbody></table></div>`
+    :'<p style="color:var(--text3);text-align:center;padding:1rem">No users registered yet</p>';
+  showModal('detailWrap');
+}
+
+function updateNav(){
+  const el=document.getElementById('navRight');
+  if(session){
+    el.innerHTML=`<span class="uchip">👤 ${session.first}</span>
+      <button class="btn-ol" onclick="openAdmin()">Admin</button>
+      <button class="btn-lo" onclick="doLogout()">Log out</button>`;
+  } else {
+    el.innerHTML=`<button class="btn-ol" onclick="showModal('authWrap');showView('loginV')">Log in</button>
+      <button class="btn-wh" onclick="showModal('authWrap');showView('signupV')">Sign up</button>`;
+  }
+}
+
+async function doLogout(){
+  session=null;favs=new Set();
+  await window.storage.delete('ghk:session').catch(()=>{});
+  updateNav();applyFilters();
+  toast('Logged out. See you soon! 👋');
+}
+
+function showModal(id){document.getElementById(id).classList.add('open');}
+function hideModal(id){document.getElementById(id).classList.remove('open');}
+function showView(id){
+  ['loginV','signupV'].forEach(v=>document.getElementById(v).style.display='none');
+  document.getElementById(id).style.display='';
+  document.getElementById('lerr').style.display='none';
+  document.getElementById('serr').style.display='none';
+}
+function showErr(el,msg){el.textContent=msg;el.style.display='block';}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+loadDB();
+</script>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .dash-hero {
+      background: linear-gradient(125deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 40px 0 68px;
+    }
+    .dash-hero-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .dash-hero h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .dash-hero p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+      margin-top: -40px;
+      margin-bottom: 30px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .kpi-card strong {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .owner-listing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .owner-listing-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 175px;
+      object-fit: cover;
+    }
+    .owner-listing-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .owner-listing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .owner-listing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .status-select {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface);
+    }
+
+    .inquiry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .inquiry-card.unread {
+      border-left: 4px solid var(--accent);
+    }
+    .inquiry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .inquiry-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .inquiry-msg {
+      background: var(--bg);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .inquiry-reply-box {
+      background: var(--primary-50);
+      border: 1px solid #ccfbf1;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .reply-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .reply-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      outline: none;
+    }
+    .reply-form input:focus {
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 720px) {
+      .owner-listing-card {
+        grid-template-columns: 1fr;
+      }
+      .owner-listing-card img {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main>
+    <section class="dash-hero">
+      <div class="container dash-hero-inner">
+        <div>
+          <h1 id="dashGreeting">Owner Dashboard</h1>
+          <p>Manage your rooms & flats, track tenant views, and reply to inquiries or visit requests.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="add-property.html" class="btn btn-accent btn-lg">+ Post New Property</a>
+          <a href="rooms.html" class="btn btn-ghost" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.3)">View Live Site</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="kpi-grid">
+        <div class="kpi-card"><small>Total Listings</small><strong id="kpiTotal">0</strong></div>
+        <div class="kpi-card"><small>Available Now</small><strong id="kpiAvailable" style="color:var(--success)">0</strong></div>
+        <div class="kpi-card"><small>Total Views</small><strong id="kpiViews">0</strong></div>
+        <div class="kpi-card"><small>Saved By Renters</small><strong id="kpiSaves">0</strong></div>
+        <div class="kpi-card"><small>Inquiries</small><strong id="kpiInquiries" style="color:var(--accent)">0</strong></div>
+      </section>
+
+      <div id="roleNotice" style="display:none;margin-bottom:20px" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+          <div>
+            <strong>You're currently on a Renter account.</strong>
+            <p style="font-size:0.88rem;color:var(--text-muted)">Switch to a House Owner account to unlock owner branding — you can still post and manage listings here anytime.</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-sm" id="switchToOwnerBtn">Switch to Owner Role</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="listings">
+          🏠 My Listings <span id="tabListingsCount" class="chip">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="inquiries">
+          💬 Tenant Inquiries & Visits <span id="tabUnreadBadge" class="gk-badge-dot" style="display:none">0</span>
+        </button>
+      </div>
+
+      <div id="tab-listings">
+        <div id="ownerListingsContainer">
+          <div class="skeleton-card skeleton-shimmer" style="height:180px"></div>
+        </div>
+      </div>
+
+      <div id="tab-inquiries" style="display:none">
+        <div id="ownerInquiriesContainer">
+          <div class="skeleton-card skeleton-shimmer" style="height:150px"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

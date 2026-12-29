@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GharKhoji Nepal — Direct Room, Flat & Apartment Finder</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(10, 56, 52, 0.90) 0%, rgba(15, 118, 110, 0.78) 55%, rgba(12, 24, 42, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1800&auto=format&fit=crop") center/cover;
+      color: #fff;
+      padding: 84px 0 96px;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+    .hero-search {
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr auto;
+      gap: 8px;
+      max-width: 820px;
+      margin: 0 auto 22px;
+      text-align: left;
+    }
+    .hero-search input,
+    .hero-search select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+    .hero-search input:focus,
+    .hero-search select:focus {
+      border-color: var(--primary);
+    }
+    .quick-cities {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .city-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    .city-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .stats-strip {
+      max-width: 1020px;
+      margin: -42px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 24px 20px;
+      text-align: center;
+      gap: 16px;
+    }
+    .stats-card h3 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .stats-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* DUAL AUDIENCE CARDS */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .role-card {
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .role-card.renter {
+      border-top: 5px solid var(--primary);
+    }
+    .role-card.owner {
+      border-top: 5px solid var(--accent);
+    }
+    .role-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+    .role-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+    .role-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .role-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .renter .role-icon { background: var(--primary-light); color: var(--primary); }
+    .owner .role-icon { background: var(--accent-light); color: var(--accent); }
+
+    /* TYPE BROWSE GRID */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .type-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .type-tile:hover {
+      border-color: var(--primary);
+      background: var(--primary-50);
+      transform: translateY(-3px);
+    }
+    .type-tile .emoji {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .type-tile strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+    .type-tile small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 50px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 540px;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-search { grid-template-columns: 1fr; }
+      .stats-card { grid-template-columns: repeat(2, 1fr); }
+      .dual-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-eyebrow">🇳🇵 Nepal's Direct Rental Marketplace · Zero Brokerage</span>
+        <h1>Find Your Next Room — Or Fill Your Vacancy Fast</h1>
+        <p>Built for both renters and house owners across Kathmandu, Lalitpur, Pokhara, Bhaktapur, and beyond. Direct contact, scheduled visits, and transparent rent details.</p>
+
+        <form class="hero-search" id="heroSearchForm">
+          <input type="text" id="heroQuery" placeholder="Search area, city, or street (e.g. Baneshwor, Lakeside)">
+          <select id="heroType">
+            <option value="">All Property Types</option>
+            <option value="Single Room">Single Room</option>
+            <option value="Room & Kitchen">Room & Kitchen</option>
+            <option value="Flat">Flat</option>
+            <option value="Apartment">Apartment</option>
+            <option value="House">House</option>
+            <option value="Hostel">Hostel</option>
+          </select>
+          <input type="number" id="heroMaxPrice" placeholder="Max Rent (Rs.)" min="1000" step="500">
+          <button type="submit" class="btn btn-primary btn-lg">Search</button>
+        </form>
+
+        <div class="quick-cities">
+          <a href="rooms.html?city=Kathmandu" class="city-pill">📍 Kathmandu</a>
+          <a href="rooms.html?city=Lalitpur" class="city-pill">📍 Lalitpur</a>
+          <a href="rooms.html?city=Pokhara" class="city-pill">📍 Pokhara</a>
+          <a href="rooms.html?city=Bhaktapur" class="city-pill">📍 Bhaktapur</a>
+          <a href="rooms.html?city=Chitwan" class="city-pill">📍 Chitwan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE STATS -->
+    <div class="stats-strip">
+      <div class="stats-card">
+        <div>
+          <h3 id="statAvailable">—</h3>
+          <p>Available Listings</p>
+        </div>
+        <div>
+          <h3 id="statOwners">—</h3>
+          <p>House Owners</p>
+        </div>
+        <div>
+          <h3 id="statCities">—</h3>
+          <p>Cities Covered</p>
+        </div>
+        <div>
+          <h3>0%</h3>
+          <p>Brokerage Fee</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED LISTINGS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Featured Homes</span>
+            <h2>Popular Rooms & Flats Available Now</h2>
+            <p>Live listings directly from property owners — save favorites and schedule visits in one click.</p>
+          </div>
+          <a href="rooms.html" class="btn btn-outline">View All Listings →</a>
+        </div>
+        <div class="prop-grid" id="featuredGrid">
+          <div class="skeleton-card skeleton-shimmer"></div>
+          <div class="skeleton-card skeleton-shimmer"></div>
+          <div class="skeleton-card skeleton-shimmer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSE BY TYPE -->
+    <section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Browse By Category</span>
+            <h2>Choose the Space That Fits You</h2>
+          </div>
+        </div>
+        <div class="type-grid">
+          <a href="rooms.html?type=Single+Room" class="type-tile">
+            <span class="emoji">🛏️</span>
+            <strong>Single Room</strong>
+            <small>Students & solo renters</small>
+          </a>
+          <a href="rooms.html?type=Room+%26+Kitchen" class="type-tile">
+            <span class="emoji">🍳</span>
+            <strong>Room & Kitchen</strong>
+            <small>Budget independent stay</small>
+          </a>
+          <a href="rooms.html?type=Flat" class="type-tile">
+            <span class="emoji">🏡</span>
+            <strong>Flat</strong>
+            <small>1BHK – 3BHK floors</small>
+          </a>
+          <a href="rooms.html?type=Apartment" class="type-tile">
+            <span class="emoji">🏢</span>
+            <strong>Apartment</strong>
+            <small>Modern gated living</small>
+          </a>
+          <a href="rooms.html?type=House" class="type-tile">
+            <span class="emoji">🏠</span>
+            <strong>House</strong>
+            <small>Full home for families</small>
+          </a>
+          <a href="rooms.html?type=Hostel" class="type-tile">
+            <span class="emoji">🎒</span>
+            <strong>Hostel</strong>
+            <small>Safe managed stays</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL VALUE: RENTERS & HOUSE OWNERS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Two Sides, One Seamless Platform</span>
+            <h2>Built for Both Renters & House Owners</h2>
+          </div>
+        </div>
+        <div class="dual-grid">
+          <div class="role-card renter">
+            <span class="badge badge-available" style="align-self:flex-start">For Renters</span>
+            <h3>Find a Honest Home Without Middlemen</h3>
+            <ul class="role-list">
+              <li><span class="role-icon">✓</span><span>Filter by budget, city, furnishing, amenities, and tenant preference (Family, Students, Female Only).</span></li>
+              <li><span class="role-icon">✓</span><span>See deposit, electricity rate notes, floor, and exact map location before visiting.</span></li>
+              <li><span class="role-icon">✓</span><span>Save favorite rooms, send messages, and request property visit dates with live status updates.</span></li>
+              <li><span class="role-icon">✓</span><span>Read real tenant ratings and reviews from the community.</span></li>
+            </ul>
+            <div style="margin-top:auto;padding-top:10px">
+              <a href="rooms.html" class="btn btn-primary">Explore Available Rooms</a>
+            </div>
+          </div>
+
+          <div class="role-card owner">
+            <span class="badge badge-featured" style="align-self:flex-start">For House Owners</span>
+            <h3>Manage Listings & Verified Inquiries Effortlessly</h3>
+            <ul class="role-list">
+              <li><span class="role-icon">✓</span><span>Post listings in minutes with photo uploads, deposit/utility notes, and preferred tenant rules.</span></li>
+              <li><span class="role-icon">✓</span><span>Toggle availability anytime between Available, Reserved, and Rented directly from your dashboard.</span></li>
+              <li><span class="role-icon">✓</span><span>Track views, saves, and tenant inquiries in one organized inbox with Accept / Decline / Reply actions.</span></li>
+              <li><span class="role-icon">✓</span><span>Edit pricing, photos, or details anytime without re-posting.</span></li>
+            </ul>
+            <div style="margin-top:auto;padding-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+              <a href="add-property.html" class="btn btn-accent">Post Your Property</a>
+              <a href="owner-dashboard.html" class="btn btn-ghost">Owner Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to Move In or Find a Reliable Tenant?</h2>
+          <p>Create a free GharKhoji account as a Renter or House Owner and start connecting directly — no commissions, no hassle.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="signup.html?role=RENTER" class="btn btn-lg" style="background:#fff;color:var(--primary)">Join as Renter</a>
+          <a href="signup.html?role=OWNER" class="btn btn-accent btn-lg">Join as House Owner</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String     @id @default(cuid())
+  name        String
+  email       String     @unique
+  phone       String?
+  password    String
+  role        String     @default("RENTER") // RENTER | OWNER | ADMIN
+  bio         String?
+  avatar      String?
+  verified    Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  properties       Property[]
+  favorites        Favorite[]
+  sentInquiries    Inquiry[]  @relation("SentInquiries")
+  receivedInquiries Inquiry[] @relation("ReceivedInquiries")
+  reviews          Review[]
+}
+
+model Property {
+  id              String     @id @default(cuid())
+  title           String
+  description     String
+  price           Int
+  deposit         Int        @default(0)
+  electricityNote String     @default("Separate Meter")
+  location        String
+  city            String     @default("Kathmandu")
+  district        String     @default("Kathmandu")
+  address         String?
+  latitude        Float?
+  longitude       Float?
+  type            String     // Single Room | Room & Kitchen | Flat | Apartment | House | Hostel
+  bedrooms        Int        @default(1)
+  bathrooms       Int        @default(1)
+  floor           String     @default("Ground")
+  areaSqFt        Int?
+  furnishing      String     @default("Unfurnished") // Unfurnished | Semi-Furnished | Fully Furnished
+  tenantPref      String     @default("Any") // Any | Family | Students | Working Professionals | Female Only | Male Only
+  status          String     @default("AVAILABLE") // AVAILABLE | RESERVED | RENTED
+  availableFrom   String     @default("Immediate")
+  amenities       String[]   @default([])
+  images          String[]   @default([])
+  image           String?
+  views           Int        @default(0)
+  featured        Boolean    @default(false)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  ownerId         String
+  owner           User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  favorites       Favorite[]
+  inquiries       Inquiry[]
+  reviews         Review[]
+
+  @@index([city])
+  @@index([type])
+  @@index([price])
+  @@index([status])
+  @@index([ownerId])
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId])
+}
+
+model Inquiry {
+  id                 String    @id @default(cuid())
+  type               String    @default("MESSAGE") // MESSAGE | VISIT_REQUEST
+  message            String
+  preferredVisitDate DateTime?
+  status             String    @default("PENDING") // PENDING | REPLIED | ACCEPTED | DECLINED
+  reply              String?
+  repliedAt          DateTime?
+  read               Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  propertyId         String
+  property           Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  senderId           String
+  sender             User      @relation("SentInquiries", fields: [senderId], references: [id], onDelete: Cascade)
+
+  receiverId         String
+  receiver           User      @relation("ReceivedInquiries", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([receiverId])
+  @@index([senderId])
+  @@index([propertyId])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  rating     Int
+  comment    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, userId])
+  @@index([propertyId])
+}

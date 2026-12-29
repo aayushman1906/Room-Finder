@@ -1,0 +1,446 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8fafc;
+    color:#0f172a;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+/* ===================================
+   NAVBAR
+=================================== */
+
+.navbar{
+
+    position:sticky;
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 7%;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.logo{
+
+    font-size:1.8rem;
+
+    font-weight:800;
+
+    color:#7c3aed;
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:30px;
+}
+
+.nav-links a{
+
+    color:#334155;
+
+    font-weight:500;
+
+    transition:.3s;
+}
+
+.nav-links a:hover{
+
+    color:#7c3aed;
+}
+
+/* ===================================
+   PAGE HEADER
+=================================== */
+
+.page-header{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    color:white;
+}
+
+.page-header h1{
+
+    font-size:3rem;
+
+    margin-bottom:15px;
+}
+
+.page-header p{
+
+    font-size:1.1rem;
+
+    opacity:.95;
+}
+
+/* ===================================
+   FORM SECTION
+=================================== */
+
+.property-form-section{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:60px 20px 100px;
+}
+
+.property-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+}
+
+/* ===================================
+   FORM CARD
+=================================== */
+
+.form-card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.06);
+
+    animation:fadeUp .6s ease;
+}
+
+.form-card h2{
+
+    margin-bottom:25px;
+
+    color:#0f172a;
+}
+
+/* ===================================
+   GRID SYSTEM
+=================================== */
+
+.grid-2{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+}
+
+.grid-3{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+/* ===================================
+   FORM ELEMENTS
+=================================== */
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#334155;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:14px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#7c3aed;
+
+    box-shadow:
+    0 0 0 4px rgba(124,58,237,.1);
+}
+
+textarea{
+
+    resize:vertical;
+}
+
+/* ===================================
+   AMENITIES
+=================================== */
+
+.amenities-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:15px;
+}
+
+.amenities-grid label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:#f8fafc;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.amenities-grid label:hover{
+
+    background:#ede9fe;
+}
+
+.amenities-grid input{
+
+    width:auto;
+}
+
+/* ===================================
+   UPLOAD BOX
+=================================== */
+
+.upload-box{
+
+    border:3px dashed #cbd5e1;
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+
+    background:#fafafa;
+
+    transition:.3s;
+}
+
+.upload-box:hover{
+
+    border-color:#7c3aed;
+
+    background:#f5f3ff;
+}
+
+.upload-box p{
+
+    margin-bottom:20px;
+
+    font-size:1.1rem;
+
+    color:#64748b;
+}
+
+/* ===================================
+   SUBMIT BUTTON
+=================================== */
+
+.submit-btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    transition:.3s;
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 15px 35px rgba(124,58,237,.35);
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+}
+
+/* ===================================
+   ANIMATION
+=================================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:992px){
+
+    .grid-2,
+    .grid-3{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+
+    .page-header h1{
+
+        font-size:2.2rem;
+    }
+
+    .form-card{
+
+        padding:25px;
+    }
+
+    .upload-box{
+
+        padding:30px;
+    }
+}
+
+@media(max-width:576px){
+
+    .page-header{
+
+        padding:60px 20px;
+    }
+
+    .page-header h1{
+
+        font-size:1.8rem;
+    }
+
+    .property-form-section{
+
+        padding:40px 15px 80px;
+    }
+}

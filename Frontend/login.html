@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .auth-shell {
+      min-height: calc(100vh - var(--nav-height));
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+    .auth-visual {
+      background:
+        linear-gradient(150deg, rgba(10, 56, 52, 0.90), rgba(15, 118, 110, 0.80)),
+        url("https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&auto=format&fit=crop") center/cover;
+      color: #fff;
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-visual h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+    .auth-visual p { color: rgba(255,255,255,0.88); max-width: 440px; margin-bottom: 24px; }
+    .auth-visual ul { list-style: none; display: flex; flex-direction: column; gap: 11px; font-weight: 600; }
+    .auth-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+    .demo-box {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .demo-box small { display: block; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 860px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <h1>Welcome Back to GharKhoji Nepal</h1>
+      <p>Sign in as a renter to track your saved rooms and visits, or as a house owner to manage listings and tenant inquiries.</p>
+      <ul>
+        <li>✓ Zero brokerage fees — direct contact</li>
+        <li>✓ Real-time visit request tracking</li>
+        <li>✓ Manage room availability in one click</li>
+      </ul>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:6px">Log In</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:22px">Enter your email and password to continue.</p>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:4px" id="loginBtn">Log In</button>
+        </form>
+
+        <div class="demo-box">
+          <small>Quick Demo Login (password: Demo@1234)</small>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-ghost btn-sm" id="demoOwnerBtn">🏢 Demo Owner</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demoRenterBtn">🎒 Demo Renter</button>
+          </div>
+        </div>
+
+        <p style="text-align:center;font-size:0.88rem;color:var(--text-muted);margin-top:20px">
+          New to GharKhoji? <a href="signup.html" style="color:var(--primary);font-weight:700">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

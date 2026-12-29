@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Rooms & Inquiries | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .hub-hero {
+      background: linear-gradient(125deg, #0a5852 0%, #0f766e 100%);
+      color: #fff;
+      padding: 38px 0;
+    }
+    .hub-hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 5px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin: 28px 0 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .sent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .sent-card img {
+      width: 110px;
+      height: 92px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .reply-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: var(--primary-50);
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 640px) {
+      .sent-card { grid-template-columns: 1fr; }
+      .sent-card img { width: 100%; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main>
+    <section class="hub-hero">
+      <div class="container">
+        <h1>Saved Rooms & Visit Requests</h1>
+        <p style="color:rgba(255,255,255,0.86)">Keep track of rooms you love and see replies from house owners.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="saved">
+          ❤️ Saved Rooms <span class="chip" id="savedCount">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="inquiries">
+          💬 My Inquiries & Visits <span class="chip" id="sentCount">0</span>
+        </button>
+      </div>
+
+      <div id="tab-saved">
+        <div class="prop-grid" id="savedGrid">
+          <div class="skeleton-card skeleton-shimmer"></div>
+        </div>
+      </div>
+
+      <div id="tab-inquiries" style="display:none">
+        <div id="sentList"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+</body>
+</html>

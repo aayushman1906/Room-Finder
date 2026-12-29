@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Property | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .form-hero {
+      background: linear-gradient(125deg, #0a5852 0%, #0f766e 100%);
+      color: #fff;
+      padding: 40px 0;
+    }
+    .form-hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 6px; }
+    .form-hero p { color: rgba(255,255,255,0.86); }
+    .form-shell { max-width: 860px; margin: 32px auto; display: flex; flex-direction: column; gap: 22px; }
+    .form-section-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .amenity-select-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+    .amenity-opt {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--transition);
+    }
+    .amenity-opt input { display: none; }
+    .amenity-opt.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .upload-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    .upload-zone:hover { border-color: var(--primary); }
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .preview-item {
+      position: relative;
+      height: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main>
+    <section class="form-hero">
+      <div class="container">
+        <h1>Post Your Property</h1>
+        <p>Reach verified renters directly across Nepal with zero brokerage fees. Clear details get 3× faster inquiries.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <form id="addPropertyForm" class="form-shell">
+        <div class="card">
+          <h2 class="form-section-title">1. Basic Information</h2>
+          <div class="field">
+            <label for="title">Listing Title *</label>
+            <input type="text" id="title" placeholder="e.g. Sunny 2BHK Flat in New Baneshwor with Parking" required>
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="type">Property Type *</label>
+              <select id="type" required>
+                <option value="Single Room">Single Room</option>
+                <option value="Room & Kitchen">Room & Kitchen</option>
+                <option value="Flat" selected>Flat</option>
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+                <option value="Hostel">Hostel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">City *</label>
+              <select id="city" required>
+                <option value="Kathmandu">Kathmandu</option>
+                <option value="Lalitpur">Lalitpur</option>
+                <option value="Bhaktapur">Bhaktapur</option>
+                <option value="Pokhara">Pokhara</option>
+                <option value="Chitwan">Chitwan</option>
+                <option value="Butwal">Butwal</option>
+                <option value="Biratnagar">Biratnagar</option>
+                <option value="Dharan">Dharan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="location">Area / Neighborhood *</label>
+              <input type="text" id="location" placeholder="e.g. New Baneshwor" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Street / Landmark (Optional)</label>
+            <input type="text" id="address" placeholder="e.g. Near Shankhamul Road, Ward 31">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="form-section-title">2. Rent, Deposit & Utilities</h2>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="price">Monthly Rent (NPR) *</label>
+              <input type="number" id="price" placeholder="18000" min="1000" required>
+            </div>
+            <div class="field">
+              <label for="deposit">Security Deposit (NPR)</label>
+              <input type="number" id="deposit" placeholder="0" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="electricityNote">Electricity Terms</label>
+              <input type="text" id="electricityNote" value="Separate Meter" placeholder="e.g. Included in Rent">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="availableFrom">Available From</label>
+              <input type="text" id="availableFrom" value="Immediate" placeholder="Immediate / Next Month / Date">
+            </div>
+            <div class="field">
+              <label for="phone">Contact Phone (saved to your profile)</label>
+              <input type="tel" id="phone" placeholder="98XXXXXXXX">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="form-section-title">3. Property Specifications</h2>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="bedrooms">Bedrooms</label>
+              <input type="number" id="bedrooms" min="1" value="1">
+            </div>
+            <div class="field">
+              <label for="bathrooms">Bathrooms</label>
+              <input type="number" id="bathrooms" min="1" value="1">
+            </div>
+            <div class="field">
+              <label for="floor">Floor</label>
+              <input type="text" id="floor" value="Ground Floor" placeholder="e.g. 2nd Floor">
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="furnishing">Furnishing</label>
+              <select id="furnishing">
+                <option value="Unfurnished">Unfurnished</option>
+                <option value="Semi-Furnished">Semi-Furnished</option>
+                <option value="Fully Furnished">Fully Furnished</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tenantPref">Preferred Tenant</label>
+              <select id="tenantPref">
+                <option value="Any">Any</option>
+                <option value="Family">Family</option>
+                <option value="Students">Students</option>
+                <option value="Working Professionals">Working Professionals</option>
+                <option value="Female Only">Female Only</option>
+                <option value="Male Only">Male Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="areaSqFt">Area (sq.ft, optional)</label>
+              <input type="number" id="areaSqFt" min="0" placeholder="e.g. 650">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Full Description *</label>
+            <textarea id="description" rows="5" placeholder="Describe natural light, water schedule, parking space, nearby colleges/buses, house rules..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label>Amenities</label>
+            <div class="amenity-select-grid" id="amenitiesPicker">
+              <label class="amenity-opt"><input type="checkbox" value="WiFi">WiFi</label>
+              <label class="amenity-opt"><input type="checkbox" value="Parking">Parking</label>
+              <label class="amenity-opt"><input type="checkbox" value="Kitchen">Kitchen</label>
+              <label class="amenity-opt"><input type="checkbox" value="Furnished">Furnished</label>
+              <label class="amenity-opt"><input type="checkbox" value="Attached Bathroom">Attached Bathroom</label>
+              <label class="amenity-opt"><input type="checkbox" value="Hot Water">Hot Water</label>
+              <label class="amenity-opt"><input type="checkbox" value="Water Supply">24/7 Water Supply</label>
+              <label class="amenity-opt"><input type="checkbox" value="Balcony">Balcony</label>
+              <label class="amenity-opt"><input type="checkbox" value="CCTV">CCTV Security</label>
+              <label class="amenity-opt"><input type="checkbox" value="Solar Backup">Solar / Inverter</label>
+              <label class="amenity-opt"><input type="checkbox" value="Laundry">Laundry</label>
+              <label class="amenity-opt"><input type="checkbox" value="Pet Friendly">Pet Friendly</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="form-section-title">4. Photos</h2>
+          <label class="upload-zone" for="imageFiles">
+            <div style="font-size:2rem;margin-bottom:6px">📷</div>
+            <strong>Click to upload room photos</strong>
+            <p style="font-size:0.84rem;color:var(--text-muted)">PNG, JPG or WebP (up to 5 MB each). First image is the cover photo.</p>
+            <input type="file" id="imageFiles" accept="image/*" multiple style="display:none">
+          </label>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <input type="url" id="imageUrlInput" placeholder="Or paste an image URL (https://...)" style="flex:1;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:10px">
+            <button type="button" class="btn btn-outline btn-sm" id="addImageUrlBtn">Add URL</button>
+          </div>
+          <div class="preview-strip" id="imagePreviews"></div>
+        </div>
+
+        <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:20px">
+          <a href="owner-dashboard.html" class="btn btn-ghost btn-lg">Cancel</a>
+          <button type="submit" class="btn btn-primary btn-lg" id="publishBtn">Publish Property</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/add-property.js"></script>
+</body>
+</html>

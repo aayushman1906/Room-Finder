@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Rooms & Flats | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .rooms-header {
+      background: linear-gradient(125deg, #0a5852 0%, #0f766e 100%);
+      color: #fff;
+      padding: 40px 0 36px;
+    }
+    .rooms-header h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .rooms-header p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+    }
+    .browse-layout {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      gap: 28px;
+      padding: 32px 0;
+      align-items: start;
+    }
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      position: sticky;
+      top: calc(var(--nav-height) + 20px);
+      box-shadow: var(--shadow-xs);
+    }
+    .filter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-head h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .amenity-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .amenity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+    .amenity-pill input { display: none; }
+    .amenity-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .results-count {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .sort-select {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .active-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .active-pill button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .page-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .mobile-filter-btn {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .browse-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-panel {
+        position: static;
+        display: none;
+      }
+      .filter-panel.open {
+        display: block;
+      }
+      .mobile-filter-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main>
+    <section class="rooms-header">
+      <div class="container">
+        <h1>Browse Rooms, Flats & Apartments</h1>
+        <p>Verified direct listings across Nepal. Compare rent, deposit, amenities, and contact owners directly.</p>
+      </div>
+    </section>
+
+    <div class="container browse-layout">
+      <aside class="filter-panel" id="filterPanel">
+        <div class="filter-head">
+          <h3>Filters</h3>
+          <button type="button" class="reset-link" id="resetFiltersBtn">Reset all</button>
+        </div>
+
+        <form id="filterForm">
+          <div class="field">
+            <label for="fQuery">Search Keyword</label>
+            <input type="text" id="fQuery" placeholder="Baneshwor, TU Gate, balcony...">
+          </div>
+
+          <div class="field">
+            <label for="fCity">City</label>
+            <select id="fCity">
+              <option value="">All Cities</option>
+              <option value="Kathmandu">Kathmandu</option>
+              <option value="Lalitpur">Lalitpur</option>
+              <option value="Bhaktapur">Bhaktapur</option>
+              <option value="Pokhara">Pokhara</option>
+              <option value="Chitwan">Chitwan</option>
+              <option value="Butwal">Butwal</option>
+              <option value="Biratnagar">Biratnagar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fType">Property Type</label>
+            <select id="fType">
+              <option value="">All Types</option>
+              <option value="Single Room">Single Room</option>
+              <option value="Room & Kitchen">Room & Kitchen</option>
+              <option value="Flat">Flat</option>
+              <option value="Apartment">Apartment</option>
+              <option value="House">House</option>
+              <option value="Hostel">Hostel</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2" style="gap:10px">
+            <div class="field">
+              <label for="fMinPrice">Min Rent (Rs.)</label>
+              <input type="number" id="fMinPrice" placeholder="0" min="0" step="500">
+            </div>
+            <div class="field">
+              <label for="fMaxPrice">Max Rent (Rs.)</label>
+              <input type="number" id="fMaxPrice" placeholder="Any" min="0" step="500">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fFurnishing">Furnishing</label>
+            <select id="fFurnishing">
+              <option value="">Any Furnishing</option>
+              <option value="Unfurnished">Unfurnished</option>
+              <option value="Semi-Furnished">Semi-Furnished</option>
+              <option value="Fully Furnished">Fully Furnished</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fTenantPref">Preferred Tenant</label>
+            <select id="fTenantPref">
+              <option value="">Any Tenant</option>
+              <option value="Family">Family</option>
+              <option value="Students">Students</option>
+              <option value="Working Professionals">Working Professionals</option>
+              <option value="Female Only">Female Only</option>
+              <option value="Male Only">Male Only</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Must-Have Amenities</label>
+            <div class="amenity-checks" id="amenityChecks">
+              <label class="amenity-pill"><input type="checkbox" value="WiFi">WiFi</label>
+              <label class="amenity-pill"><input type="checkbox" value="Parking">Parking</label>
+              <label class="amenity-pill"><input type="checkbox" value="Kitchen">Kitchen</label>
+              <label class="amenity-pill"><input type="checkbox" value="Attached Bathroom">Attached Bath</label>
+              <label class="amenity-pill"><input type="checkbox" value="Hot Water">Hot Water</label>
+              <label class="amenity-pill"><input type="checkbox" value="Water Supply">24/7 Water</label>
+              <label class="amenity-pill"><input type="checkbox" value="Balcony">Balcony</label>
+              <label class="amenity-pill"><input type="checkbox" value="CCTV">CCTV</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%">Apply Filters</button>
+        </form>
+      </aside>
+
+      <section>
+        <div class="results-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm mobile-filter-btn" id="mobileFilterToggle">⚙ Filters</button>
+            <div class="results-count" id="resultsCount">Loading listings...</div>
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="Sort listings">
+            <option value="newest">Sort: Newest First</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="popular">Most Viewed</option>
+          </select>
+        </div>
+
+        <div class="active-pills" id="activePills"></div>
+
+        <div class="prop-grid" id="roomsGrid">
+          <div class="skeleton-card skeleton-shimmer"></div>
+          <div class="skeleton-card skeleton-shimmer"></div>
+          <div class="skeleton-card skeleton-shimmer"></div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="gk-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>

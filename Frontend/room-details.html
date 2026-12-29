@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | GharKhoji Nepal</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    .breadcrumb {
+      padding: 20px 0 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .breadcrumb a:hover { color: var(--primary); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .gallery-main {
+      height: 440px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .gallery-thumbs img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      opacity: 0.82;
+      transition: all var(--transition);
+    }
+    .gallery-thumbs img.active,
+    .gallery-thumbs img:hover {
+      border-color: var(--primary);
+      opacity: 1;
+    }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 28px;
+      align-items: start;
+    }
+    .detail-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .detail-block h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .prop-heading h1 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 12px 0 8px;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .spec-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .spec-box small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .spec-box strong {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .amenities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .amenity-item {
+      padding: 9px 14px;
+      background: var(--primary-50);
+      border: 1px solid #ccfbf1;
+      color: var(--primary-dark);
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    #propertyMap {
+      height: 300px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .sidebar-sticky {
+      position: sticky;
+      top: calc(var(--nav-height) + 20px);
+    }
+    .cost-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .cost-main {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .cost-main span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .cost-rows {
+      margin: 16px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cost-row span { color: var(--text-muted); }
+    .cost-row strong { text-align: right; }
+
+    .owner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .owner-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* REVIEWS */
+    .review-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .star-picker span {
+      color: #cbd5e1;
+      transition: color 0.15s;
+    }
+    .star-picker span.active {
+      color: #f59e0b;
+    }
+
+    @media (max-width: 960px) {
+      .details-layout { grid-template-columns: 1fr; }
+      .sidebar-sticky { position: static; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-thumbs { flex-direction: row; overflow-x: auto; }
+      .gallery-thumbs img { width: 100px; height: 74px; flex-shrink: 0; }
+      .gallery-main { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="gk-navbar"></div>
+
+  <main class="container">
+    <div class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="rooms.html">Browse Rooms</a> <span>/</span>
+      <span>Loading...</span>
+    </div>
+
+    <div id="pageContent">
+      <div class="skeleton-card skeleton-shimmer" style="height:420px;margin-bottom:24px"></div>
+    </div>
+
+    <section id="similarSection" style="display:none;margin-top:40px">
+      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:20px">Similar Properties You May Like</h2>
+      <div class="prop-grid" id="similarGrid"></div>
+    </section>
+  </main>
+
+  <!-- INQUIRY / VISIT REQUEST MODAL -->
+  <div class="gk-modal-backdrop" id="inquiryModal">
+    <div class="gk-modal">
+      <div class="gk-modal-header">
+        <h3 id="inquiryModalTitle">Contact House Owner</h3>
+        <button type="button" class="gk-modal-close" id="closeInquiryModal">×</button>
+      </div>
+      <div class="gk-modal-body">
+        <form id="inquiryForm">
+          <div class="field">
+            <label for="inqType">Inquiry Type</label>
+            <select id="inqType">
+              <option value="MESSAGE">💬 Ask a Question</option>
+              <option value="VISIT_REQUEST">📅 Schedule a Property Visit</option>
+            </select>
+          </div>
+          <div class="field" id="visitDateWrap" style="display:none">
+            <label for="inqVisitDate">Preferred Visit Date</label>
+            <input type="date" id="inqVisitDate">
+          </div>
+          <div class="field">
+            <label for="inqMessage">Message to Owner</label>
+            <textarea id="inqMessage" rows="4" placeholder="Namaste! I am interested in this listing. Is it still available for viewing?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%" id="submitInquiryBtn">Send to Owner</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="gk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/api.js"></script>
+  <script src="js/room-details.js"></script>
+</body>
+</html>
