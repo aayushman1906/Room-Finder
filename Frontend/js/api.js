@@ -6,7 +6,7 @@
 const GK = (() => {
   // Set PROD_API_BASE to your deployed Render/Railway backend URL (no trailing slash)
   // e.g. "https://gharkhoji-backend.onrender.com"
-  const PROD_API_BASE = "";
+  const PROD_API_BASE = "https://room-finder-ke0f.onrender.com";
 
   const isLocal =
     window.location.protocol === "file:" ||
